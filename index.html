@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RandomRepo — A Playground of Randomness</title>
+  <meta name="description" content="RandomRepo is a playful playground of randomness: quotes, colors, facts, numbers, passwords, dice rolls, decisions and emojis — all at the press of a button." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <header class="nav">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">🎲</span>
+      <span class="brand-name">RandomRepo</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#generators">Generators</a>
+      <a href="#about">About</a>
+    </nav>
+    <button class="btn btn-primary" id="randomize-all-nav" type="button">⚡ Randomize all</button>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-inner">
+        <span class="eyebrow">A playground of randomness</span>
+        <h1>Embrace the <span class="grad">chaos</span>.</h1>
+        <p class="lede">One click, infinite possibilities. Generate quotes, colors, facts, numbers, passwords, dice rolls, decisions and emojis — all from the beautiful void of randomness.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" id="randomize-all-hero" type="button">🎲 Randomize everything</button>
+          <a class="btn btn-ghost btn-lg" href="#generators">Browse generators</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span class="stat-num">8</span><span class="stat-label">generators</span></div>
+          <div class="stat"><span class="stat-num">∞</span><span class="stat-label">combinations</span></div>
+          <div class="stat"><span class="stat-num">$0</span><span class="stat-label">cost</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="generators">
+      <div class="section-head">
+        <h2>The generators</h2>
+        <p>Every card is a tiny universe of chance. Hit a button, or press <kbd>Space</kbd> to shake them all.</p>
+      </div>
+      <div class="grid" id="grid"><!-- cards rendered by app.js --></div>
+      <noscript><p style="text-align:center;color:var(--muted)">This playground needs JavaScript to roll the dice.</p></noscript>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="section-head">
+        <h2>Why randomness?</h2>
+        <p>Because the best ideas rarely arrive on schedule.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-item">
+          <h3>🎲 Zero dependencies</h3>
+          <p>Plain HTML, CSS and JavaScript. No build step, no framework, no bloat — just a single page that works everywhere.</p>
+        </div>
+        <div class="about-item">
+          <h3>⚡ Instant &amp; offline-friendly</h3>
+          <p>Every generator runs locally in your browser using a cryptographically sound random source. Press Space to shuffle them all.</p>
+        </div>
+        <div class="about-item">
+          <h3>🔒 Private by design</h3>
+          <p>Nothing is sent anywhere. Your numbers, colors and passwords never leave this page — there is no backend at all.</p>
+        </div>
+        <div class="about-item">
+          <h3>🚀 Deployed on Vercel</h3>
+          <p>Served from the edge in milliseconds. Push to the repo and it ships itself — that's the whole pipeline.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Built with <span class="grad">randomness</span> · Deployed on Vercel · <span id="year"></span></p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
